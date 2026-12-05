@@ -29,13 +29,18 @@ function subscribe(onChange: () => void) {
   };
 }
 
+function newSeed(rareBoost: number) {
+  const seed = Math.floor(Math.random() * 1_000_000);
+  // A last digit of 9 means glowbloom, so a boost forces that digit.
+  return Math.random() < rareBoost ? seed - (seed % 10) + 9 : seed;
+}
+
 export function useGarden() {
   const raw = useSyncExternalStore(subscribe, read, () => "[]");
   const seeds = useMemo(() => parse(raw), [raw]);
 
-  function plant() {
-    const seed = Math.floor(Math.random() * 1_000_000);
-    localStorage.setItem(KEY, JSON.stringify([...parse(read()), seed]));
+  function plant(rareBoost = 0) {
+    localStorage.setItem(KEY, JSON.stringify([...parse(read()), newSeed(rareBoost)]));
     window.dispatchEvent(new Event(EVENT));
   }
 
