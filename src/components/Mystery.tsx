@@ -13,42 +13,58 @@ const ANSWERS = ["sundial", "a sundial", "the sundial"];
 
 export default function Mystery({ flowers }: { flowers: number }) {
   const [guess, setGuess] = useState("");
-  const [result, setResult] = useState("");
-  const found = CLUES.filter((c) => flowers >= c.at);
-  const next = CLUES.find((c) => flowers < c.at);
+  const [result, setResult] = useState<"" | "right" | "wrong">("");
+  const solvable = CLUES.every((c) => flowers >= c.at);
 
   return (
     <section className="w-full max-w-md rounded-2xl bg-white p-5 shadow">
       <h2 className="text-xl font-bold">The Buried Secret</h2>
-      <ul className="my-3 space-y-2">
-        {found.map((c) => (
-          <li key={c.name}>
-            <strong>{c.name}:</strong> {c.text}
-          </li>
-        ))}
-      </ul>
-      {next ? (
-        <p>Next clue at {next.at} flower(s).</p>
+      <p className="mt-1 text-sm text-slate-600">
+        A gardener hid a tin box somewhere in this garden. Grow plants to dig up three clues, then guess the hiding place.
+      </p>
+      <ol className="my-3 space-y-2">
+        {CLUES.map((c, i) => {
+          const found = flowers >= c.at;
+          return (
+            <li key={c.name} className={`rounded-lg border p-3 ${found ? "border-green-700 bg-green-50" : "border-dashed text-slate-500"}`}>
+              {found ? (
+                <>
+                  <strong>{c.name}:</strong> {c.text}
+                </>
+              ) : (
+                <>Clue {i + 1} is still buried. Plants grown: {flowers} of {c.at}.</>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {result === "right" ? (
+        <p role="status" className="rounded-lg bg-amber-100 p-3">
+          <strong>You solved it!</strong> Under the sundial lies the tin box. Inside is a packet of seeds and a note: &quot;Whoever finds this had the patience to grow a garden.&quot;
+        </p>
       ) : (
-        <form
-          className="flex gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const right = ANSWERS.includes(guess.trim().toLowerCase());
-            setResult(right ? "You solved it! It was hidden under the sundial." : "Not quite. Read the clues again.");
-          }}
-        >
-          <input
-            value={guess}
-            onChange={(e) => setGuess(e.target.value)}
-            aria-label="Your answer"
-            placeholder="Where is it hidden?"
-            className="flex-1 rounded border px-3 py-2"
-          />
-          <button className="rounded bg-green-700 px-4 text-white">Guess</button>
-        </form>
+        solvable && (
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setResult(ANSWERS.includes(guess.trim().toLowerCase()) ? "right" : "wrong");
+            }}
+          >
+            <input
+              value={guess}
+              onChange={(e) => setGuess(e.target.value)}
+              aria-label="Your answer"
+              placeholder="Name the object (one word)"
+              className="flex-1 rounded border px-3 py-2"
+            />
+            <button className="rounded bg-green-700 px-4 text-white">Guess</button>
+          </form>
+        )
       )}
-      <p aria-live="polite" className="mt-2">{result}</p>
+      <p aria-live="polite" className="mt-2">
+        {result === "wrong" && "Not quite. Which garden object uses a shadow to tell time?"}
+      </p>
     </section>
   );
 }
