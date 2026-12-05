@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import GardenBed from "@/components/GardenBed";
+import GardenScene from "@/components/GardenScene";
 import Mystery from "@/components/Mystery";
-import Plant from "@/components/Plant";
 import { useGarden } from "@/lib/useGarden";
 import { clearTimer, startTimer, useTimer } from "@/lib/useTimer";
 
@@ -50,38 +51,57 @@ export default function Home() {
   const minutes = String(Math.floor(left / 60)).padStart(2, "0");
   const secs = String(left % 60).padStart(2, "0");
 
+  const progress = 1 - left / total;
+  const ring = 2 * Math.PI * 130;
+
   return (
-    <main className="flex min-h-screen flex-col items-center gap-6 bg-sky-50 p-8 text-slate-800">
-      <h1 className="text-3xl font-bold">Brain Garden</h1>
-      <div className="flex gap-2">
-        {SESSIONS.map((s) => (
-          <button
-            key={s.minutes}
-            onClick={() => setChoice(s)}
-            disabled={timer !== null}
-            aria-pressed={session === s}
-            className="rounded-full border border-green-700 px-4 py-1 aria-pressed:bg-green-700 aria-pressed:text-white disabled:opacity-50"
-          >
-            {s.minutes} min
-          </button>
-        ))}
-      </div>
-      <p className="font-mono text-6xl">
-        {minutes}:{secs}
-      </p>
-      <button
-        onClick={toggle}
-        className="rounded-full bg-green-700 px-6 py-2 text-white hover:bg-green-800"
-      >
-        {timer ? "Give up" : "Start focusing"}
-      </button>
-      <p>Plants grown: {seeds.length}</p>
-      <Mystery flowers={seeds.length} />
-      <div className="flex flex-wrap items-end justify-center gap-2">
-        {seeds.map((seed, i) => (
-          <Plant key={i} seed={seed} />
-        ))}
-      </div>
+    <main className="min-h-screen bg-[#1e3556] text-[#fff8e8]">
+      <section className="relative flex h-svh min-h-[580px] flex-col items-center gap-4 overflow-hidden px-4 py-6">
+        <GardenScene />
+        <h1 className="relative self-start text-3xl font-extrabold">Brain Garden</h1>
+        <div className="relative flex gap-2">
+          {SESSIONS.map((s) => (
+            <button
+              key={s.minutes}
+              onClick={() => setChoice(s)}
+              disabled={timer !== null}
+              aria-pressed={session === s}
+              className="rounded-full bg-[#fff8e8] px-5 py-2 font-bold text-[#1e3556] aria-pressed:bg-[#ffd27a] disabled:opacity-60"
+            >
+              {s.minutes} min
+            </button>
+          ))}
+        </div>
+        <div className="relative h-64 w-64">
+          <svg viewBox="0 0 280 280" className="h-full w-full -rotate-90" aria-hidden="true">
+            <circle cx="140" cy="140" r="130" fill="#1e3556" stroke="#fff8e8" strokeOpacity="0.25" strokeWidth="12" />
+            <circle
+              cx="140"
+              cy="140"
+              r="130"
+              fill="none"
+              stroke="#ffd27a"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeDasharray={ring}
+              strokeDashoffset={ring * (1 - progress)}
+            />
+          </svg>
+          <p className="absolute inset-0 flex items-center justify-center text-6xl font-extrabold tabular-nums">
+            {minutes}:{secs}
+          </p>
+        </div>
+        <button
+          onClick={toggle}
+          className="relative rounded-full bg-[#ffd27a] px-10 py-4 text-lg font-extrabold text-[#1e3556] shadow-lg hover:brightness-105"
+        >
+          {timer ? "Give up" : "Start focusing"}
+        </button>
+      </section>
+      <section className="flex flex-col items-center gap-6 px-4 py-10 text-slate-800">
+        <Mystery flowers={seeds.length} />
+        <GardenBed seeds={seeds} />
+      </section>
     </main>
   );
 }
