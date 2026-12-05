@@ -28,4 +28,4 @@ Next.js, TypeScript, Tailwind CSS, deployed on Vercel
 
 ## Roadmap
 - [ ] UI polish
-- [ ] Shareable garden link
+- [ ] Shareable garden
