@@ -25,9 +25,7 @@ Next.js, TypeScript, Tailwind CSS, deployed on Vercel
 
 ## Limitations
 - The garden lives in `localStorage`, so it stays on one browser and can be edited by the user.
-- A running timer is lost if the page is refreshed or closed.
 
 ## Roadmap
 - [ ] UI polish
 - [ ] Shareable garden link
-- [ ] Keep the timer running after a refresh
