@@ -97,15 +97,30 @@ function Mushroom({ rand }: { rand: () => number }) {
   );
 }
 
-export default function Plant({ seed }: { seed: number }) {
+// The plant itself, drawn in a 120 x 200 box with its base at (60, 190).
+export function PlantBody({ seed }: { seed: number }) {
   const rand = seededRandom(seed);
   const kind = kindOf(seed);
+  if (kind === "tree") return <Tree rand={rand} />;
+  if (kind === "mushroom") return <Mushroom rand={rand} />;
+  return <Bloom rand={rand} glow={kind === "glowbloom"} />;
+}
 
+// Stage 1 of every plant: a tiny sprout.
+export function Sprout() {
   return (
-    <svg viewBox="0 0 120 200" width={180} height={300} role="img" aria-label={`${kind} ${seed}`}>
-      {kind === "tree" && <Tree rand={rand} />}
-      {kind === "mushroom" && <Mushroom rand={rand} />}
-      {(kind === "flower" || kind === "glowbloom") && <Bloom rand={rand} glow={kind === "glowbloom"} />}
+    <g transform="translate(60 192) scale(1.5) translate(-60 -192)">
+      <path d="M60 190V160" stroke="#3f8f4f" strokeWidth={4} strokeLinecap="round" fill="none" />
+      <ellipse cx={50} cy={158} rx={10} ry={5} fill="#4fa862" transform="rotate(-30 50 158)" />
+      <ellipse cx={70} cy={154} rx={10} ry={5} fill="#5fbf7a" transform="rotate(30 70 154)" />
+    </g>
+  );
+}
+
+export default function Plant({ seed }: { seed: number }) {
+  return (
+    <svg viewBox="0 0 120 200" width={180} height={300} role="img" aria-label={`Plant ${seed}`}>
+      <PlantBody seed={seed} />
       <ellipse cx={60} cy={192} rx={30} ry={6} fill="#7a5436" />
     </svg>
   );

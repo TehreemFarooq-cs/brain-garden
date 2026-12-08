@@ -20,7 +20,7 @@ export default function Mystery({ flowers }: { flowers: number }) {
     <section className="w-full max-w-md rounded-2xl bg-white p-5 shadow">
       <h2 className="text-xl font-bold">The Buried Secret</h2>
       <p className="mt-1 text-sm text-slate-600">
-        A gardener hid a tin box somewhere in this garden. Grow plants to dig up three clues, then guess the hiding place.
+        A gardener hid a tin box somewhere in this garden. Finish focus sessions to dig up three clues, then guess the hiding place.
       </p>
       <ol className="my-3 space-y-2">
         {CLUES.map((c, i) => {
@@ -32,7 +32,7 @@ export default function Mystery({ flowers }: { flowers: number }) {
                   <strong>{c.name}:</strong> {c.text}
                 </>
               ) : (
-                <>Clue {i + 1} is still buried. Plants grown: {flowers} of {c.at}.</>
+                <>Clue {i + 1} is still buried. Sessions finished: {flowers} of {c.at}.</>
               )}
             </li>
           );
